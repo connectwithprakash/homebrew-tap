@@ -3,8 +3,8 @@ class SessionBridge < Formula
 
   desc "Move live coding-agent sessions between Claude Code, Codex, and Hermes"
   homepage "https://github.com/connectwithprakash/agent-session-bridge"
-  url "https://files.pythonhosted.org/packages/fa/22/31d64768f4b452d7078edc01d83c2a9d52598a127a0086589f270c101281/agent_session_bridge-0.3.1.tar.gz"
-  sha256 "707908eff2eab7d758b5369b62cc0a07f9f338c8d33d9b65100e35973cb991ac"
+  url "https://files.pythonhosted.org/packages/c5/9c/bd4026f26a611a5bf1d50a3c2d8567a6787d87e7363f8135717892f99a55/agent_session_bridge-0.3.2.tar.gz"
+  sha256 "cc79b6f9151ae770d0bddfeac3ca35cbc02872828c242eacee64d9bf35cafd8d"
   license "MIT"
 
   depends_on "python@3.13"
