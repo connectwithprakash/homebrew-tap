@@ -1,0 +1,31 @@
+name: Sync Diskard
+on:
+  schedule:
+    - cron: '27 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: diskard-formula
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release archives and refresh Diskard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/sync_diskard.py
+      - name: Publish only a changed formula
+        run: |
+          ruby -c Formula/diskard.rb
+          git diff --quiet -- Formula/diskard.rb && exit 0
+          version=$(awk -F'"' '/^  version / {print $2}' Formula/diskard.rb)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Formula/diskard.rb
+          git commit -m "chore: update diskard to $version"
+          git push origin HEAD:main
